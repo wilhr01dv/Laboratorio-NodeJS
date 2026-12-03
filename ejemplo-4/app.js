@@ -45,6 +45,19 @@ app.post('/usuarios', (req, res) => {
   res.status(201).json(nuevoUsuario);
 });
 
+// DELETE eliminar un usuario por ID
+app.delete('/usuarios/:id', (req, res) => {
+  const usuarioID = parseInt(req.params.id);
+  const index = usuarios.findIndex(u => u.id === usuarioID);
+
+  if (index === -1) {
+    return res.status(404).json({ mensaje: "Usuario no encontrado" });
+  }
+
+  const [usuarioEliminado] = usuarios.splice(index, 1);
+  res.json({ mensaje: "Usuario eliminado", usuario: usuarioEliminado });
+});
+
 const PORT = 3001;
 app.listen(PORT, () => {
   console.log(`Servidor corriendo en http://localhost:${PORT}`);
